@@ -17,6 +17,7 @@ from threading import Lock
 # NVidia API imports
 import carb
 import omni.kit.app
+from isaacsim.core.api.simulation_context import SimulationContext
 from isaacsim.core.api.world import World
 from isaacsim.core.utils.stage import clear_stage, create_new_stage_async, update_stage_async, create_new_stage
 from isaacsim.core.utils.viewports import set_camera_view
@@ -25,6 +26,27 @@ import isaacsim.storage.native as nucleus
 # Pegasus Simulator internal API
 from pegasus.simulator.params import DEFAULT_WORLD_SETTINGS, SIMULATION_ENVIRONMENTS, CONFIG_FILE
 from pegasus.simulator.logic.vehicle_manager import VehicleManager
+
+
+def _resubscribe_physics_callbacks(self, event):
+    """
+    Corrected version of SimulationContext._on_post_physics_ready from Isaac Sim 6.0 to 6.3.
+
+    Each time the simulation starts, Isaac Sim subscribes the physics callbacks of the World again, in a loop. The
+    original loop makes every subscription call the last callback that was added, so the vehicles would never read their
+    state or receive any force. Here each subscription keeps its own callback. Once Isaac Sim fixes this, remove this
+    function and the assignment below it.
+    """
+    def on_step(callback):
+        return lambda step_dt, context: callback(step_dt)
+
+    physics = self._physics_context._physics_sim_interface
+    for name, callback in self._physics_functions.items():
+        self._physics_callback_functions[name] = physics.subscribe_physics_on_step_events(
+            pre_step=True, order=0, on_update=on_step(callback)
+        )
+
+SimulationContext._on_post_physics_ready = _resubscribe_physics_callbacks
 
 
 class PegasusInterface:

@@ -7,9 +7,8 @@
 """
 
 # Imports to start Isaac Sim from this script
+from isaacsim import SimulationApp  # must come first, it makes the other Isaac Sim modules available
 import carb
-
-from isaacsim import SimulationApp
 
 # Start Isaac Sim's simulation environment
 # Note: this simulation app must be instantiated right after the SimulationApp import, otherwise the simulator will crash
@@ -20,11 +19,14 @@ simulation_app = SimulationApp({"headless": False})
 # The actual script should start here
 # -----------------------------------
 import omni.timeline
-from omni.isaac.core.world import World
+from isaacsim.core.api.world import World
 from isaacsim.core.utils.extensions import enable_extension
 
 # Enable/disable ROS bridge extensions to keep only ROS2 Bridge
 enable_extension("isaacsim.ros2.bridge")
+
+# Enable the animation graph, which makes the people walk. It only works on a stage that is opened after this line
+enable_extension("omni.anim.graph.core")
 
 # Update the simulation app with the new extensions
 simulation_app.update()
@@ -121,7 +123,7 @@ class PegasusApp:
         mavlink_config = PX4MavlinkBackendConfig({
             "vehicle_id": 0,
             "px4_autolaunch": True,
-            "px4_dir": "/home/marcelo/PX4-Autopilot"     # TODO -> Change this line to the path where you have the PX4-Autopilot code downloaded (this is an example on how you can set your own path for PX4)
+            "px4_dir": self.pg.px4_path
         })
 
         config_multirotor.backends = [

@@ -11,36 +11,17 @@ from scipy.spatial.transform import Rotation
 
 # Low level APIs
 import carb
-from pxr import Usd, Gf
 
 # High level Isaac sim APIs
-import omni.usd
 from isaacsim.core.utils.prims import define_prim, get_prim_at_path
 from omni.usd import get_stage_next_free_path
 from isaacsim.core.api.robots.robot import Robot
-from omni.isaac.dynamic_control import _dynamic_control
 
 # Extension APIs
 from pegasus.simulator.logic.state import State
 from pegasus.simulator.logic.interface.pegasus_interface import PegasusInterface
+from pegasus.simulator.logic.physics_interface import PhysicsInterface
 from pegasus.simulator.logic.vehicle_manager import VehicleManager
-
-
-def get_world_transform_xform(prim: Usd.Prim):
-    """
-    Get the local transformation of a prim using omni.usd.get_world_transform_matrix().
-    See https://docs.omniverse.nvidia.com/kit/docs/omni.usd/latest/omni.usd/omni.usd.get_world_transform_matrix.html
-    Args:
-        prim (Usd.Prim): The prim to calculate the world transformation.
-    Returns:
-        A tuple of:
-        - Translation vector.
-        - Rotation quaternion, i.e. 3d vector plus angle.
-        - Scale vector.
-    """
-    world_transform: Gf.Matrix4d = omni.usd.get_world_transform_matrix(prim)
-    rotation: Gf.Rotation = world_transform.ExtractRotation()
-    return rotation
 
 
 class Vehicle(Robot):
@@ -262,7 +243,7 @@ class Vehicle(Robot):
         rb = self.get_dc_interface().get_rigid_body(self._stage_prefix + body_part)
 
         # Apply the force to the rigidbody. The force should be expressed in the rigidbody frame
-        self.get_dc_interface().apply_body_force(rb, carb._carb.Float3(force), carb._carb.Float3(pos), False)
+        self.get_dc_interface().apply_body_force(rb, force, pos, False)
 
     def apply_torque(self, torque, body_part="/body"):
         """
@@ -277,7 +258,7 @@ class Vehicle(Robot):
         rb = self.get_dc_interface().get_rigid_body(self._stage_prefix + body_part)
 
         # Apply the torque to the rigidbody. The torque should be expressed in the rigidbody frame
-        self.get_dc_interface().apply_body_torque(rb, carb._carb.Float3(torque), False)
+        self.get_dc_interface().apply_body_torque(rb, torque, False)
 
     def update_state(self, dt: float):
         """
@@ -294,12 +275,6 @@ class Vehicle(Robot):
         # Get the current position and orientation in the inertial frame
         pose = self.get_dc_interface().get_rigid_body_pose(body)
 
-        # Get the attitude according to the convention [w, x, y, z]
-        prim = self._world.stage.GetPrimAtPath(self._stage_prefix + "/body")
-        rotation_quat = get_world_transform_xform(prim).GetQuaternion()
-        rotation_quat_real = rotation_quat.GetReal()
-        rotation_quat_img = rotation_quat.GetImaginary()
-
         # Get the angular velocity of the vehicle expressed in the body frame of reference
         ang_vel = self.get_dc_interface().get_rigid_body_angular_velocity(body)
 
@@ -313,10 +288,9 @@ class Vehicle(Robot):
         # Update the state variable X = [x,y,z]
         self._state.position = np.array(pose.p)
 
-        # Get the quaternion according in the [qx,qy,qz,qw] standard
-        self._state.attitude = np.array(
-            [rotation_quat_img[0], rotation_quat_img[1], rotation_quat_img[2], rotation_quat_real]
-        )
+        # Get the quaternion according in the [qx,qy,qz,qw] standard. It must come from the physics engine and not from the
+        # USD stage, because since Isaac Sim 6.0 the transforms in the stage are not updated at every physics step
+        self._state.attitude = np.array(pose.r)
 
         # Express the velocity of the vehicle in the inertial frame X_dot = [x_dot, y_dot, z_dot]
         self._state.linear_velocity = np.array(linear_vel)
@@ -408,6 +382,6 @@ class Vehicle(Robot):
     def get_dc_interface(self):
 
         if self._vehicle_dc_interface is None:
-            self._vehicle_dc_interface = _dynamic_control.acquire_dynamic_control_interface()
+            self._vehicle_dc_interface = PhysicsInterface()
 
         return self._vehicle_dc_interface

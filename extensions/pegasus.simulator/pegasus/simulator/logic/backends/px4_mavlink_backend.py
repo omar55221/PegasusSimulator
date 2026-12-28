@@ -305,6 +305,9 @@ class PX4MavlinkBackend(Backend):
 
         self._last_heartbeat_sent_time = 0
 
+        # Time (s) left for the vehicle to settle on the ground before PX4 receives its first sensor data
+        self._settle_time: float = 1.0
+
         # Auxiliar variables for setting the u_time when sending sensor data to px4
         self._current_utime: int = 0
 
@@ -561,6 +564,9 @@ class PX4MavlinkBackend(Backend):
 
         self._last_heartbeat_sent_time = 0
 
+        # Let the vehicle settle on the ground again before PX4 receives sensor data
+        self._settle_time: float = 1.0
+
     def wait_for_first_hearbeat(self):
         """
         Responsible for waiting for the first hearbeat. This method is locking and will only return
@@ -585,6 +591,12 @@ class PX4MavlinkBackend(Backend):
         Args:
             dt (float): The time elapsed between the previous and current function calls (s).
         """
+
+        # Vehicles drop a few centimeters when the simulation starts. If PX4 receives its first sensor data during that drop,
+        # its attitude estimate often starts wrong and it refuses to arm, so let the vehicle settle first
+        if self._settle_time > 0.0:
+            self._settle_time -= dt
+            return
 
         # Check for the first hearbeat on the first few iterations
         if not self._received_first_hearbeat:

@@ -13,19 +13,21 @@ import carb
 from pxr import Sdf
 
 # High level Isaac sim APIs
-import NavSchema
 import omni.client
+import omni.kit.app
 from isaacsim.core.utils import prims
 from omni.usd import get_stage_next_free_path
 from isaacsim.storage.native import get_assets_root_path
 
-from omni.isaac.core import SimulationContext
+from isaacsim.core.api import SimulationContext
 
-# New imports from the replicator API
+# The animation graph is what makes the characters walk. The navigation extension provides the commands used below
+from isaacsim.core.utils.extensions import enable_extension
+if not omni.kit.app.get_app().get_extension_manager().is_extension_enabled("omni.anim.graph.core"):
+    carb.log_warn("People only walk on a stage that is opened after omni.anim.graph.core is enabled. See the first lines of examples/9_people.py")
+    enable_extension("omni.anim.graph.core")
+enable_extension("omni.anim.navigation.core")
 import omni.anim.graph.core as ag
-import isaacsim.replicator.agent.core
-from isaacsim.replicator.agent.core.settings import PrimPaths
-from isaacsim.replicator.agent.core.stage_util import CharacterUtil
 
 # Extension APIs
 from pegasus.simulator.logic.state import State
@@ -41,7 +43,9 @@ class Person:
 
     # Get root assets path from setting, if not set, get the Isaac-Sim asset path
     people_asset_folder = "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/"
-    character_root_prim_path = PrimPaths.characters_parent_path()
+
+    # Where the characters are placed on the stage
+    character_root_prim_path = "/World/Characters"
 
     assets_root_path = None   
 
@@ -262,12 +266,9 @@ class Person:
 
     def spawn_agent(self, usd_file, stage_name, init_pos, init_yaw):
 
-        # Get the last name after the last slash in the stage name
-        # We only want the name of the character, not the full path
-        character_name = stage_name.split("/")[-1]
-
-        # Spawn the character in the stage using the NVIDIA replicar API (which is suprisingly similar to the original version I provided in this function in version 4.2.0)
-        CharacterUtil.load_character_usd_to_stage(usd_file, init_pos, init_yaw, character_name)
+        # Spawn the character in the stage. The NVIDIA replicator helper that used to do this was removed in Isaac Sim 6.0
+        qx, qy, qz, qw = Rotation.from_euler('z', init_yaw, degrees=False).as_quat()
+        prims.create_prim(stage_name, "Xform", position=np.array(init_pos), orientation=np.array([qw, qx, qy, qz]), usd_path=usd_file)
 
         # Add the current person to the person manager
         PeopleManager.get_people_manager().add_person(self._stage_prefix, self)
@@ -276,7 +277,7 @@ class Person:
         self.character_skel_root, self.character_skel_root_stage_path = Person._transverse_prim(self._current_stage, self._stage_prefix)
 
         # Update the navigation mesh to include the character skeleton root prim
-        omni.kit.commands.execute("ApplyNavMeshAPICommand", prim_path=stage_name, api=NavSchema.NavMeshExcludeAPI)
+        omni.kit.commands.execute("ApplyNavMeshAPICommand", prim_path=stage_name, api="NavMeshExcludeAPI")
 
         # If the base biped character is not present in the stage, spawn it
         if not self._current_stage.GetPrimAtPath(Person.character_root_prim_path + "/Biped_Setup"):

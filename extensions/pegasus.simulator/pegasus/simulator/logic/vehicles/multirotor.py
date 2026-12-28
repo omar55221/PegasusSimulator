@@ -7,8 +7,6 @@
 
 import numpy as np
 
-from omni.isaac.dynamic_control import _dynamic_control
-
 # The vehicle interface
 from pegasus.simulator.logic.vehicles.vehicle import Vehicle
 
@@ -120,14 +118,12 @@ class Multirotor(Vehicle):
         # Get the desired forces to apply to the vehicle
         forces_z, _, rolling_moment = self._thrusters.update(self._state, dt)
 
-        # Apply force to each rotor
-        for i in range(4):
-
-            # Apply the force in Z on the rotor frame
+        # Apply the force in Z on each rotor frame
+        for i in range(self._thrusters._num_rotors):
             self.apply_force([0.0, 0.0, forces_z[i]], body_part="/rotor" + str(i))
 
-            # Generate the rotating propeller visual effect
-            self.handle_propeller_visual(i, forces_z[i], articulation)
+        # Generate the rotating propeller visual effect
+        self.handle_propeller_visual(forces_z, articulation)
 
         # Apply the torque to the body frame of the vehicle that corresponds to the rolling moment
         self.apply_torque([0.0, 0.0, rolling_moment], "/body")
@@ -140,29 +136,31 @@ class Multirotor(Vehicle):
         for backend in self._backends:
             backend.update(dt)
 
-    def handle_propeller_visual(self, rotor_number, force: float, articulation):
+    def handle_propeller_visual(self, forces, articulation):
         """
         Auxiliar method used to set the joint velocity of each rotor (for animation purposes) based on the 
         amount of force being applied on each joint
 
         Args:
-            rotor_number (int): The number of the rotor to generate the rotation animation
-            force (float): The force that is being applied on that rotor
+            forces (list): The force that is being applied on each rotor
             articulation (_type_): The articulation group the joints of the rotors belong to
         """
 
-        # Rotate the joint to yield the visual of a rotor spinning (for animation purposes only)
-        joint = self.get_dc_interface().find_articulation_dof(articulation, "joint" + str(rotor_number))
+        # Rotate the joints to yield the visual of the rotors spinning (for animation purposes only)
+        velocities = {}
+        for i, force in enumerate(forces):
 
-        # Spinning when armed but not applying force
-        if 0.0 < force < 0.1:
-            self.get_dc_interface().set_dof_velocity(joint, 5 * self._thrusters.rot_dir[rotor_number])
-        # Spinning when armed and applying force
-        elif 0.1 <= force:
-            self.get_dc_interface().set_dof_velocity(joint, 100 * self._thrusters.rot_dir[rotor_number])
-        # Not spinning
-        else:
-            self.get_dc_interface().set_dof_velocity(joint, 0)
+            # Spinning when armed but not applying force
+            if 0.0 < force < 0.1:
+                velocities["joint" + str(i)] = 5 * self._thrusters.rot_dir[i]
+            # Spinning when armed and applying force
+            elif 0.1 <= force:
+                velocities["joint" + str(i)] = 100 * self._thrusters.rot_dir[i]
+            # Not spinning
+            else:
+                velocities["joint" + str(i)] = 0.0
+
+        self.get_dc_interface().set_dof_velocities(articulation, velocities)
 
     def force_and_torques_to_velocities(self, force: float, torque: np.ndarray):
         """

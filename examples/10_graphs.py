@@ -8,8 +8,8 @@
 """
 
 # Imports to start Isaac Sim from this script
+from isaacsim import SimulationApp  # must come first, it makes the other Isaac Sim modules available
 import carb
-from isaacsim import SimulationApp
 
 # Start Isaac Sim's simulation environment
 # Note: this simulation app must be instantiated right after the SimulationApp import, otherwise the simulator will crash
@@ -20,8 +20,8 @@ simulation_app = SimulationApp({"headless": False})
 # The actual script should start here
 # -----------------------------------
 import omni.timeline
-from omni.isaac.core.world import World
-from omni.isaac.core.objects import DynamicCuboid
+from isaacsim.core.api.world import World
+from isaacsim.core.api.objects import DynamicCuboid
 import numpy as np
 
 # Import the Pegasus API for simulating drones
