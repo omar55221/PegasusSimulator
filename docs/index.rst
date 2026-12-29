@@ -80,6 +80,7 @@ This simulation framework is an open-source effort, started by me, Marcelo Jacin
 
    source/setup/installation
    source/setup/isaac_sim_6_3
+   source/setup/testing_isaac_sim_6_3
    source/setup/developer
 
 .. toctree::

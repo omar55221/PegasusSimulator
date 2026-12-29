@@ -15,7 +15,7 @@
 
 Check the provided documentation [here](https://pegasussimulator.github.io/PegasusSimulator/) to discover how to install and use this framework.
 
-This version runs on Isaac Sim 6.3 with ROS 2 Jazzy or Lyrical. See [how to install it and what changed](docs/source/setup/isaac_sim_6_3.rst).
+This version runs on Isaac Sim 6.3 with ROS 2 Jazzy or Lyrical. See [how to install it and what changed](docs/source/setup/isaac_sim_6_3.rst), and then [test it step by step](docs/source/setup/testing_isaac_sim_6_3.rst).
 
 ## Latest Updates
 
