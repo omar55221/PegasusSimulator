@@ -14,7 +14,6 @@ from isaacsim.sensors.camera import Camera
 
 from pegasus.simulator.logic.graphs import Graph
 from pegasus.simulator.logic.vehicles import Vehicle
-from scipy.spatial.transform import Rotation
 import numpy as np
 
 class ROS2CameraGraph(Graph):
@@ -84,7 +83,7 @@ class ROS2CameraGraph(Graph):
             position=np.array([0.30, 0.0, 0.0]),
             frequency=30.0,
             resolution=self._resolution,
-            orientation=Rotation.from_euler("ZYX", [0.0, 0.0, 0.0], degrees=True).as_quat()
+            orientation=np.array([1.0, 0.0, 0.0, 0.0])  # (w, x, y, z), looks forward
         )
 
         # Initialize the camera sensor

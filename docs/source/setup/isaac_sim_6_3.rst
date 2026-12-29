@@ -102,3 +102,5 @@ These problems were already there in Pegasus 5.1.0, and are fixed as well:
 - PX4 received its first sensor data while the vehicle was still dropping onto the ground. Its attitude estimate then often started
   wrong, and it refused to arm. It now receives data one second after the start, when the vehicle has settled.
 - Examples 8 and 9 looked for PX4 in a fixed folder. They now use the ``px4_dir`` of the Pegasus configuration, like the others.
+- The camera of ``ROS2CameraGraph`` looked backwards, at the vehicle itself. It now looks forward.
+- ``Lidar("lidar")`` stopped with an error unless its settings were wrapped in a second dictionary. It now works without any settings.

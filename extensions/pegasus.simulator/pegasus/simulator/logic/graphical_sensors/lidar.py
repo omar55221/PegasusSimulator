@@ -44,6 +44,8 @@ class Lidar(GraphicalSensor):
         self._position = config.get("position", np.array([0.0, 0.0, 0.10]))
         self._orientation = Rotation.from_euler("ZYX", config.get("orientation", np.array([0.0, 0.0, 0.0])), degrees=True).as_quat()
         self._sensor_configuration = config.get("sensor_configuration", "Example_Rotary")
+        if isinstance(self._sensor_configuration, dict):  # older scripts wrap the name in a dictionary
+            self._sensor_configuration = self._sensor_configuration["sensor_configuration"]
         self._show_render = config.get("show_render", False)
 
         self._sensor = None
@@ -64,7 +66,7 @@ class Lidar(GraphicalSensor):
             "IsaacSensorCreateRtxLidar",
             path=self._lidar_name,
             parent=self._vehicle.prim_path + "/body",
-            config= self._sensor_configuration["sensor_configuration"],
+            config=self._sensor_configuration,
             translation=(self._position[0], self._position[1], self._position[2]),
             orientation=Gf.Quatd(self._orientation[3], self._orientation[0], self._orientation[1], self._orientation[2])
         )
