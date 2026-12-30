@@ -1,0 +1,92 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Color Scheme: map
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Map
+      Name: Local costmap
+      Enabled: true
+      Alpha: 0.4
+      Color Scheme: costmap
+      Topic:
+        Value: /local_costmap/costmap
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/LaserScan
+      Name: Lidar
+      Enabled: true
+      Color Transformer: FlatColor
+      Color: 239; 41; 41
+      Style: Points
+      Size (Pixels): 4
+      Topic:
+        Value: /scan
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: Plan
+      Enabled: true
+      Color: 25; 160; 255
+      Line Style: Billboards
+      Line Width: 0.05
+      Topic:
+        Value: /plan
+    - Class: rviz_default_plugins/Axes
+      Name: Robot
+      Enabled: true
+      Reference Frame: base_footprint
+      Length: 0.6
+      Radius: 0.06
+    - Class: rviz_default_plugins/Pose
+      Name: Drone
+      Enabled: true
+      Shape: Axes
+      Axes Length: 0.5
+      Axes Radius: 0.08
+      Topic:
+        Value: /drone0/pose
+    - Class: rviz_default_plugins/PoseArray
+      Name: Parcels
+      Enabled: true
+      Shape: Axes
+      Axes Length: 0.15
+      Axes Radius: 0.03
+      Topic:
+        Value: /parcels
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Target Frame: map
+      Distance: 17
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Pitch: 1.1
+      Yaw: 4.712389
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 900
+  Width: 1400
