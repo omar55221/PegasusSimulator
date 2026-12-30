@@ -7,8 +7,8 @@ Overview
 **Pegasus Simulator** is a framework built on top of `NVIDIA
 Omniverse <https://docs.omniverse.nvidia.com/>`__ and `Isaac
 Sim <https://docs.omniverse.nvidia.com/app_isaacsim/app_isaacsim/overview.html>`__. It is designed to provide an easy yet
-powerful way of simulating the dynamics of multirotors vehicles. It provides a simulation interface for `PX4 <https://px4.io/>`__
-integration as well as custom python control interface. At the moment, only multirotor vehicles are supported, with support for other vehicle topologies planned for future versions.
+powerful way of simulating the dynamics of multirotors, ground robots and robotic arms. It provides a simulation interface for `PX4 <https://px4.io/>`__
+integration as well as custom python control interface.
 
 .. raw:: html
 
@@ -92,6 +92,8 @@ This simulation framework is an open-source effort, started by me, Marcelo Jacin
    source/tutorials/create_standalone_simulation
    source/tutorials/create_custom_backend
    source/tutorials/create_simulation_with_people
+   source/tutorials/warehouse_team
+   source/tutorials/add_a_robot
 
 .. toctree::
    :maxdepth: 2

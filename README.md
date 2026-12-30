@@ -6,7 +6,7 @@
 ![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04LTS-brightgreen.svg)
 [![](https://dcbadge.limes.pink/api/server/[INVITE](https://discord.gg/AjCxw2QUmt?style=flat))](https://discord.gg/AjCxw2QUmt)
 
-**Pegasus Simulator** is a framework built on top of [NVIDIA Omniverse](https://docs.omniverse.nvidia.com/) and [IsaacSim](https://docs.omniverse.nvidia.com/app_isaacsim/app_isaacsim/overview.html). It is designed to provide an easy yet powerful way of simulating the dynamics of vehicles. It provides a simulation interface for [PX4](https://px4.io/) and [ArduPilot](https://ardupilot.org/) integration, as well as a custom python control interface. At the moment, only multirotor vehicles are supported, with support for other vehicle topologies planned for future versions.
+**Pegasus Simulator** is a framework built on top of [NVIDIA Omniverse](https://docs.omniverse.nvidia.com/) and [IsaacSim](https://docs.omniverse.nvidia.com/app_isaacsim/app_isaacsim/overview.html). It is designed to provide an easy yet powerful way of simulating the dynamics of vehicles. It provides a simulation interface for [PX4](https://px4.io/) and [ArduPilot](https://ardupilot.org/) integration, as well as a custom python control interface. It supports multirotors, ground robots and robotic arms.
 
 <p align = "center">
 <a href="https://youtu.be/_11OCFwf_GE" target="_blank"><img src="docs/_static/pegasus_cover.png" alt="Pegasus Simulator image" height="300"/></a>
@@ -16,6 +16,17 @@
 Check the provided documentation [here](https://pegasussimulator.github.io/PegasusSimulator/) to discover how to install and use this framework.
 
 This version runs on Isaac Sim 6.3 with ROS 2 Jazzy or Lyrical. See [how to install it and what changed](docs/source/setup/isaac_sim_6_3.rst), and then [test it step by step](docs/source/setup/testing_isaac_sim_6_3.rst).
+
+## A drone, a ground robot and two arms in one warehouse
+
+<p align = "center">
+<a href="docs/source/tutorials/warehouse_team.rst"><img src="docs/_static/tutorials/warehouse_team_rviz.png" alt="The team in RViz" height="400"/></a>
+</p>
+
+This branch adds the ground robot ROSMASTER X3 and the robotic arm myCobot 280, from the ROS 2 packages of [Automatic Addison](https://automaticaddison.com). Together with a drone they deliver parcels: an arm loads the robot, Nav2 drives it through the warehouse with its lidar, a second arm unloads it, and the drone follows it with PX4.
+
+- [Run the warehouse team](docs/source/tutorials/warehouse_team.rst)
+- [Add your own robot](docs/source/tutorials/add_a_robot.rst)
 
 ## Latest Updates
 

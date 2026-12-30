@@ -12,6 +12,7 @@ Sensors
    sensors.gps
    sensors.imu
    sensors.magnetometer
+   sensors.lidar_2d
 
 Graphical Sensors
 -----------------
@@ -59,6 +60,9 @@ Control Backends
    backends.px4_mavlink_backend
    backends.ardupilot_mavlink_backend
    backends.ros2_backend
+   backends.ros2_ground_robot_backend
+   backends.ros2_robotic_arm_backend
+   backends.ros2_px4_backend
 
 Vehicle
 -------
@@ -69,6 +73,8 @@ Vehicle
    vehicles.vehicle
    vehicles.vehicle_manager
    vehicles.multirotor 
+   vehicles.ground_robot
+   vehicles.robotic_arm
 
 People
 ------
@@ -83,6 +89,7 @@ Pegasus Interace
    :maxdepth: 2
 
    pegasus_interface
+   occupancy_map
 
 Default Params
 --------------

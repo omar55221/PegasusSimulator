@@ -1,8 +1,8 @@
 Vehicles
 ========
 
-In this first version of the Pegasus Simulator we only provide the implementation for a generic ``Multirotor`` Vehicles
-and a 3D asset for the ``3DR Iris quadrotor`` . Please check the :ref:`Roadmap` section for future plans regarding new vehicles
+The Pegasus Simulator provides the implementation for generic ``Multirotor`` Vehicles with a 3D asset for the ``3DR Iris quadrotor``,
+for ground robots and for robotic arms. Please check the :ref:`Roadmap` section for future plans regarding new vehicles
 topologies and the :ref:`Contributing` section to contribute if you have a new vehicle model that you would like to be added.
 
 To create a Multirotor object from scratch, consider the following example code:
@@ -67,3 +67,20 @@ An example tree of the 3DR Iris quadrotor is presented bellow.
 
 Additionally, you should set the mass and moments of inertial of the materials the compose the vehicle directly in the USD file,
 as well as the physics colliders.
+
+Ground robots and arms
+----------------------
+
+``GroundRobot`` is a robot that drives on normal or mecanum wheels, and ``RoboticArm`` is an arm with a gripper. Pegasus comes with two of
+them, the Yahboom ROSMASTER X3 and the Elephant Robotics myCobot 280:
+
+.. code:: Python
+
+    from pegasus.simulator.logic.vehicles.ground_robots.rosmaster_x3 import RosmasterX3
+    from pegasus.simulator.logic.vehicles.robotic_arms.mycobot_280 import MyCobot280
+
+    RosmasterX3("/World/rosmaster_x3", init_pos=[0.0, 0.0, 0.0325])
+    MyCobot280("/World/mycobot_280", init_pos=[1.0, 0.0, 0.03])
+
+Both are controlled with ROS 2 by default. :doc:`/source/tutorials/warehouse_team` shows them together with a drone, and
+:doc:`/source/tutorials/add_a_robot` explains how to add another one.
