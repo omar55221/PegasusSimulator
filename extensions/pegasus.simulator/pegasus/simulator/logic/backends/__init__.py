@@ -10,6 +10,9 @@ from .ardupilot_mavlink_backend import ArduPilotMavlinkBackend, ArduPilotMavlink
 # Check if the ROS2 package is installed
 try:
     from .ros2_backend import ROS2Backend
-except:
+    from .ros2_ground_robot_backend import ROS2GroundRobotBackend
+    from .ros2_robotic_arm_backend import ROS2RoboticArmBackend
+    from .ros2_px4_backend import ROS2PX4Backend
+except Exception as error:
     import carb
-    carb.log_warn("ROS2 package not installed. ROS2Backend will not be available")
+    carb.log_warn(f"ROS2 package not installed. The ROS2 backends will not be available: {error}")

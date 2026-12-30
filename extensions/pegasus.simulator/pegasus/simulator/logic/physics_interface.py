@@ -13,6 +13,7 @@ import carb
 import numpy as np
 import omni.physics.tensors
 import omni.usd
+from pxr import Usd, UsdPhysics
 from scipy.spatial.transform import Rotation
 
 # Position [x, y, z] and orientation [qx, qy, qz, qw]
@@ -58,6 +59,10 @@ class PhysicsInterface:
         """Get the angular velocity of a rigid body, expressed in the inertial frame [rad/s]."""
         return np.asarray(body.get_velocities(), dtype=float).reshape(-1)[3:6].copy()
 
+    def get_center_of_mass(self, body) -> np.ndarray:
+        """Get the position of the center of mass of a rigid body, expressed in the frame of that body [m]."""
+        return np.asarray(body.get_coms(), dtype=float).reshape(-1)[0:3].copy()
+
     def get_relative_body_poses(self, parent, bodies) -> list:
         """Get the poses of a list of rigid bodies, expressed in the frame of the parent rigid body."""
         origin = self.get_rigid_body_pose(parent)
@@ -83,15 +88,20 @@ class PhysicsInterface:
         )
 
     # ------------------------------
-    # Joints (only used to spin the propellers on screen)
+    # Joints
     # ------------------------------
 
     def get_articulation(self, prim_path: str):
-        """Get a handle to the articulation at a given prim path, or None if there is not one."""
+        """Get a handle to the articulation of the robot at a given prim path, or None if there is not one."""
         if prim_path not in self._articulations:
-            articulation = self._view.create_articulation_view(prim_path)
+            stage = omni.usd.get_context().get_stage()
+            root = next(
+                (prim for prim in Usd.PrimRange(stage.GetPrimAtPath(prim_path)) if prim.HasAPI(UsdPhysics.ArticulationRootAPI)),
+                None
+            )
+            articulation = self._view.create_articulation_view(str(root.GetPath())) if root else None
             if articulation is None or articulation.count != 1:
-                carb.log_warn(f"No articulation found at '{prim_path}'. The propellers will not spin on screen")
+                carb.log_warn(f"No articulation found at '{prim_path}'. Its joints will not move")
                 articulation = None
             self._articulations[prim_path] = articulation
         return self._articulations[prim_path]
@@ -106,3 +116,44 @@ class PhysicsInterface:
             if name in names:
                 data[0, names.index(name)] = velocity
         articulation.set_dof_velocities(data, self._index)
+
+    def get_dof_names(self, articulation) -> list:
+        """Get the names of the joints of an articulation that can move."""
+        return list(articulation.shared_metatype.dof_names)
+
+    def get_dof_states(self, articulation) -> tuple:
+        """Get the positions [rad] and velocities [rad/s] of the joints of an articulation, in the order of their names."""
+        positions = np.asarray(articulation.get_dof_positions(), dtype=float).reshape(-1)
+        velocities = np.asarray(articulation.get_dof_velocities(), dtype=float).reshape(-1)
+        return positions.copy(), velocities.copy()
+
+    def set_dof_position_targets(self, articulation, positions: dict):
+        """Set the position that the drives of some joints should hold, given as {joint name: position [rad]}."""
+        names = articulation.shared_metatype.dof_names
+        data = np.array(articulation.get_dof_position_targets(), dtype=np.float32).reshape(1, -1)
+        for name, position in positions.items():
+            data[0, names.index(name)] = position
+        articulation.set_dof_position_targets(data, self._index)
+
+    def get_mass_properties(self, articulation) -> tuple:
+        """
+        Get the mass of a whole articulation [kg], its center of mass [m] and its moment of inertia around the vertical
+        axis through that center [kg m^2]. The center is expressed in the frame of the first link.
+        """
+        masses = np.asarray(articulation.get_masses(), dtype=float).reshape(-1)
+        links = np.asarray(articulation.get_link_transforms(), dtype=float).reshape(-1, 7)
+        centers = np.asarray(articulation.get_coms(), dtype=float).reshape(-1, 7)
+        inertias = np.asarray(articulation.get_inertias(), dtype=float).reshape(-1, 3, 3)
+
+        to_root = Rotation.from_quat(links[0, 3:]).inv()
+        rotations = [to_root * Rotation.from_quat(link[3:]) for link in links]
+        positions = np.array([
+            to_root.apply(link[:3] - links[0, :3]) + rotation.apply(center[:3])
+            for link, rotation, center in zip(links, rotations, centers)
+        ])
+        center = masses @ positions / masses.sum()
+        inertia = sum(
+            (rotation.as_matrix() @ tensor @ rotation.as_matrix().T)[2, 2] + mass * np.sum((position - center)[:2] ** 2)
+            for mass, rotation, tensor, position in zip(masses, rotations, inertias, positions)
+        )
+        return masses.sum(), center, inertia

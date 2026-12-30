@@ -5,3 +5,5 @@
 
 from .vehicle import Vehicle
 from .multirotor import Multirotor, MultirotorConfig
+from .ground_robot import GroundRobot, GroundRobotConfig
+from .robotic_arm import RoboticArm, RoboticArmConfig

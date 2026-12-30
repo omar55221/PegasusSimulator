@@ -25,7 +25,10 @@ from pegasus.simulator.logic.vehicle_manager import VehicleManager
 
 
 class Vehicle(Robot):
-    
+
+    # The main part of the vehicle in its USD file. Its motion is the motion of the vehicle
+    BODY = "/body"
+
     def __init__(
         self,
         stage_prefix: str,
@@ -177,6 +180,24 @@ class Vehicle(Robot):
         """
         return self._vehicle_name
 
+    @property
+    def root_prim(self):
+        """The prim that holds the whole vehicle in the stage.
+
+        Returns:
+            Usd.Prim: The prim at the stage prefix of the vehicle
+        """
+        return self._current_stage.GetPrimAtPath(self._stage_prefix)
+
+    @property
+    def body_prim(self):
+        """The prim of the main part of the vehicle, whose motion is the motion of the vehicle.
+
+        Returns:
+            Usd.Prim: The prim of the body
+        """
+        return self._current_stage.GetPrimAtPath(self._stage_prefix + self.BODY)
+
     """
     Operations
     """
@@ -270,7 +291,7 @@ class Vehicle(Robot):
         """
 
         # Get the body frame interface of the vehicle (this will be the frame used to get the position, orientation, etc.)
-        body = self.get_dc_interface().get_rigid_body(self._stage_prefix + "/body")
+        body = self.get_dc_interface().get_rigid_body(self._stage_prefix + self.BODY)
 
         # Get the current position and orientation in the inertial frame
         pose = self.get_dc_interface().get_rigid_body_pose(body)
@@ -378,6 +399,17 @@ class Vehicle(Robot):
         """
         for backend in self._backends:
             backend.update_state(self._state)
+
+    def get_joint_states(self) -> tuple:
+        """
+        Method that returns the current state of the joints of the vehicle, such as wheels or the joints of an arm.
+
+        Returns:
+            (list, np.ndarray, np.ndarray): The names of the joints, their positions [rad] and their velocities [rad/s]
+        """
+        physics = self.get_dc_interface()
+        articulation = physics.get_articulation(self._stage_prefix)
+        return physics.get_dof_names(articulation), *physics.get_dof_states(articulation)
 
     def get_dc_interface(self):
 
