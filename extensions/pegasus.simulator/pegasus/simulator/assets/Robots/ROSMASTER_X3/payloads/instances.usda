@@ -1,0 +1,176 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.4.0"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "base_link_0" (
+        prepend references = @./geometries.usd@</Geometries/base_link_0>
+    )
+    {
+        over "base_link_0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_0/VisualMaterials/green>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "green" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/green>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "cam_1_link_0" (
+        prepend references = @./geometries.usd@</Geometries/cam_1_link_0>
+    )
+    {
+        over "cam_1_link_0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/cam_1_link_0/VisualMaterials/aluminum>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "aluminum" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/aluminum>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "laser_frame_0" (
+        prepend references = @./geometries.usd@</Geometries/laser_frame_0>
+    )
+    {
+        over "laser_frame_0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/laser_frame_0/VisualMaterials/rplidar_black>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "rplidar_black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/imu_black>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "front_left_wheel_link_0" (
+        prepend references = @./geometries.usd@</Geometries/front_left_wheel_link_0>
+    )
+    {
+        over "front_left_wheel_link_0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/front_left_wheel_link_0/VisualMaterials/dark_gray>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "dark_gray" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/dark_gray>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "front_right_wheel_link_0" (
+        prepend references = @./geometries.usd@</Geometries/front_right_wheel_link_0>
+    )
+    {
+        over "front_right_wheel_link_0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/front_right_wheel_link_0/VisualMaterials/dark_gray>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "dark_gray" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/dark_gray>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "back_left_wheel_link_0" (
+        prepend references = @./geometries.usd@</Geometries/back_left_wheel_link_0>
+    )
+    {
+        over "back_left_wheel_link_0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/back_left_wheel_link_0/VisualMaterials/dark_gray>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "dark_gray" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/dark_gray>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "back_right_wheel_link_0" (
+        prepend references = @./geometries.usd@</Geometries/back_right_wheel_link_0>
+    )
+    {
+        over "back_right_wheel_link_0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/back_right_wheel_link_0/VisualMaterials/dark_gray>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "dark_gray" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/dark_gray>
+            )
+            {
+            }
+        }
+    }
+}
+

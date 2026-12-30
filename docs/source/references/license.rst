@@ -47,3 +47,12 @@ individual license. The license files for all the NVIDIA assets used in this fra
 --------------
 
 .. include:: /licenses/assets/iris-license.rst
+
+ROSMASTER X3 and myCobot 280 Assets
+-----------------------------------
+
+| **Author:** Addison Sears-Collins, `Automatic Addison <https://automaticaddison.com>`__
+| **Description:** The original models can be found at `yahboom_rosmaster <https://github.com/automaticaddison/yahboom_rosmaster>`__ and `mycobot_ros2 <https://github.com/automaticaddison/mycobot_ros2>`__. The settings of Nav2 in ``examples/ros2/navigation.yaml`` come from the first one, too.
+
+.. include:: ../../../extensions/pegasus.simulator/pegasus/simulator/assets/Robots/myCobot_280/LICENSE
+    :literal:

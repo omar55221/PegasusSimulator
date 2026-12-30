@@ -34,6 +34,14 @@ ROBOTS = {
     "PegasusOptimized": ROBOTS_ASSETS + "/Pegasus/pegasus_optimized.usdc"
 } #, "Flying Cube": ROBOTS_ASSETS + "/iris_cube.usda"}
 
+# The robots that drive, and the arms
+GROUND_ROBOTS = {
+    "ROSMASTER X3": ROBOTS_ASSETS + "/ROSMASTER_X3/rosmaster_x3.usda"
+}
+ROBOTIC_ARMS = {
+    "myCobot 280": ROBOTS_ASSETS + "/myCobot_280/mycobot_280.usda"
+}
+
 # Setup the default simulation environments path
 NVIDIA_ASSETS_PATH = str(nucleus.get_assets_root_path())
 ISAAC_SIM_ENVIRONMENTS = "/Isaac/Environments"

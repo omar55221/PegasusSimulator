@@ -1,0 +1,215 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.4.0"
+    }
+    defaultPrim = "mycobot_280"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "mycobot_280" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </mycobot_280/Physics/root_joint>,
+        </mycobot_280/Physics/link1_to_link2>,
+        </mycobot_280/Physics/link2_to_link3>,
+        </mycobot_280/Physics/link3_to_link4>,
+        </mycobot_280/Physics/link4_to_link5>,
+        </mycobot_280/Physics/link5_to_link6>,
+        </mycobot_280/Physics/link6_to_link6_flange>,
+        </mycobot_280/Physics/gripper_controller>,
+        </mycobot_280/Physics/gripper_base_to_gripper_left2>,
+        </mycobot_280/Physics/gripper_base_to_gripper_right3>,
+        </mycobot_280/Physics/gripper_base_to_gripper_right2>,
+        </mycobot_280/Physics/gripper_left3_to_gripper_left1>,
+        </mycobot_280/Physics/gripper_right3_to_gripper_right1>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </mycobot_280/Geometry/base_link>,
+        </mycobot_280/Geometry/base_link/link2>,
+        </mycobot_280/Geometry/base_link/link2/link3>,
+        </mycobot_280/Geometry/base_link/link2/link3/link4>,
+        </mycobot_280/Geometry/base_link/link2/link3/link4/link5>,
+        </mycobot_280/Geometry/base_link/link2/link3/link4/link5/link6>,
+        </mycobot_280/Geometry/base_link/link2/link3/link4/link5/link6/link6_flange>,
+        </mycobot_280/Geometry/base_link/link2/link3/link4/link5/link6/link6_flange/gripper_left3>,
+        </mycobot_280/Geometry/base_link/link2/link3/link4/link5/link6/link6_flange/gripper_left3/gripper_left1>,
+        </mycobot_280/Geometry/base_link/link2/link3/link4/link5/link6/link6_flange/gripper_left2>,
+        </mycobot_280/Geometry/base_link/link2/link3/link4/link5/link6/link6_flange/gripper_right3>,
+        </mycobot_280/Geometry/base_link/link2/link3/link4/link5/link6/link6_flange/gripper_right3/gripper_right1>,
+        </mycobot_280/Geometry/base_link/link2/link3/link4/link5/link6/link6_flange/gripper_right2>,
+    ]
+    token isaac:robotType = "Manipulator"
+
+    over "Geometry"
+    {
+        over "base_link" (
+            prepend apiSchemas = ["IsaacLinkAPI"]
+        )
+        {
+            over "link2" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "link3" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "link4" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "link5" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "link6" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "link6_flange" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    over "gripper_left3" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                        over "gripper_left1" (
+                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                        )
+                                        {
+                                        }
+                                    }
+
+                                    over "gripper_left2" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "gripper_right3" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                        over "gripper_right1" (
+                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                        )
+                                        {
+                                        }
+                                    }
+
+                                    over "gripper_right2" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "gripper_base" (
+                                        prepend apiSchemas = ["IsaacSiteAPI"]
+                                    )
+                                    {
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "link1" (
+                prepend apiSchemas = ["IsaacSiteAPI"]
+            )
+            {
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "root_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "link1_to_link2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "link2_to_link3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "link3_to_link4" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "link4_to_link5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "link5_to_link6" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "link6_to_link6_flange" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_controller" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_base_to_gripper_left2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_left3_to_gripper_left1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_base_to_gripper_right3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_base_to_gripper_right2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_right3_to_gripper_right1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

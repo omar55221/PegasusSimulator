@@ -1,0 +1,135 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.4.0"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Materials"
+{
+    def Material "imu_black"
+    {
+        color3f inputs:diffuseColor = (0.010022825, 0.010022826, 0.010022825)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/imu_black/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/imu_black.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/imu_black.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/imu_black.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/imu_black.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "green"
+    {
+        color3f inputs:diffuseColor = (-3.83844e-8, 0.44798842, -6.6755477e-9)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/green/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/green.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/green.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/green.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/green.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "aluminum"
+    {
+        color3f inputs:diffuseColor = (0.21404113, 0.21404114, 0.21404111)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/aluminum/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/aluminum.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/aluminum.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/aluminum.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/aluminum.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "dark_gray"
+    {
+        color3f inputs:diffuseColor = (0.03310476, 0.033104762, 0.03310476)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/dark_gray/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/dark_gray.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/dark_gray.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/dark_gray.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/dark_gray.inputs:roughness>
+            token outputs:surface
+        }
+    }
+}
+
